@@ -1,0 +1,61 @@
+apple
+bottle
+coffee
+plant
+cookie
+laptop
+sheep toy
+tomato
+teddy bear
+car
+wooden table
+dog
+stapler
+microscope
+basketball
+hammer
+violin
+mountain
+ocean
+bicycle
+refrigerator
+umbrella
+socks
+comb
+toothbrush
+bread
+cheese
+shrimp
+broccoli
+garlic
+honey
+pepper
+salt
+vinegar
+eggs
+walnut
+chocolate
+cereal
+yogurt
+ice cube
+tea bag
+frying pan
+cooking pot
+knife
+cutting board
+microwave
+oven
+toaster
+blender
+bowl
+fork
+spoon
+tray
+kettle
+wine bottle
+beer can
+chopsticks
+water glass
+camera
+porcelain hand
+rubber duck

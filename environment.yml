@@ -1,0 +1,14 @@
+name: semeval
+channels:
+  - conda-forge
+  - defaults
+dependencies:
+  - python=3.10
+  - pip
+  - pip:
+      - --extra-index-url https://download.pytorch.org/whl/cu128
+      - torch==2.8.0
+      - torchvision==0.23.0
+      - -r requirements.txt
+# then:  pip install torch_scatter -f https://data.pyg.org/whl/torch-2.8.0+cu128.html
+#        pip install git+https://github.com/RuijieZhu94/gsplat-object.git

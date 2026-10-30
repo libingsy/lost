@@ -1,0 +1,25 @@
+# Install PyTorch (2.8, CUDA 12.8), torch_scatter and gsplat-object first; see README.
+# ObjectGS backbone
+plyfile
+einops
+imageio
+kornia
+lpips
+laspy
+jaxtyping
+colorama
+opencv-python
+scikit-learn
+scipy
+matplotlib
+tqdm
+pyyaml
+tensorboard
+# evaluation
+open_clip_torch>=2.24
+safetensors
+transformers          # optional: SigLIP evaluation
+timm                  # MobileSAM
+segment_anything @ git+https://github.com/facebookresearch/segment-anything.git
+mobile_sam @ git+https://github.com/ChaoningZhang/MobileSAM.git
+swanlab               # optional experiment logging (off by default)

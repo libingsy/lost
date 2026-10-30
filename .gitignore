@@ -1,0 +1,35 @@
+# python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.ipynb_checkpoints/
+
+# editors / OS
+.vscode/
+.idea/
+.DS_Store
+
+# data, weights, outputs (never commit these)
+datasets/
+data/
+models/
+outputs/
+output/
+results/
+eval_results/
+logs/
+swanlog/
+wandb/
+tensorboard_3d/
+*.ply
+*.pth
+*.pt
+*.ckpt
+*.safetensors
+*.bin
+*.npy
+*.npz
+
+# build
+build/
+*.so
