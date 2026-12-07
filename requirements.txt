@@ -15,11 +15,12 @@ matplotlib
 tqdm
 pyyaml
 tensorboard
-# evaluation
+wandb                 # imported by objectgs/train.py (logging is off unless --use_wandb)
+# LOST attack / evaluation
 open_clip_torch>=2.24
 safetensors
+swanlab               # imported by lost/attack.py (logging is off by default: --use_swanlab False)
 transformers          # optional: SigLIP evaluation
 timm                  # MobileSAM
 segment_anything @ git+https://github.com/facebookresearch/segment-anything.git
 mobile_sam @ git+https://github.com/ChaoningZhang/MobileSAM.git
-swanlab               # optional experiment logging (off by default)

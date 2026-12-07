@@ -1,4 +1,4 @@
-name: semeval
+name: lost
 channels:
   - conda-forge
   - defaults
