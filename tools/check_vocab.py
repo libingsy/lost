@@ -32,6 +32,12 @@ def check_vocab(json_path, vocab_path):
             print(f"[Error] ID {obj_id}: source '{source}' NOT found in vocab!")
             all_valid = False
             
+        # Check Target (if present)
+        target = info.get('target', '').lower()
+        if target:
+            if target not in vocab:
+                print(f"[Error] ID {obj_id}: target '{target}' NOT found in vocab!")
+                all_valid = False
         
     return all_valid
 

@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Stage 1: train the clean ObjectGS backbone(s) used by the evaluation.
+# Stage 1: train the clean ObjectGS backbone(s) that LOST attacks.
 #
 #   bash scripts/train_backbone.sh 3dovs              # every 3DOVS scene with an object config
 #   bash scripts/train_backbone.sh lerf_mask figurines

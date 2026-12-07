@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Build held-out / pose-perturbed evaluation cameras for a dataset
+# Stage 2: build held-out / pose-perturbed evaluation cameras for a dataset
 # (writes an `eval` split next to each scene's images).
 #
 #   bash scripts/prepare_eval_views.sh lerf_mask                 # figurines ramen teatime

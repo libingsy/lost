@@ -19,7 +19,7 @@ from gaussian_renderer import render
 from argparse import Namespace
 from utils.graphics_utils import getWorld2View2, getProjectionMatrix
 # Import the perturbation logic from the existing script
-from semeval.novel_views import perturb_camera_pose
+from lost.novel_views import perturb_camera_pose
 
 class dotdict(dict):
     __getattr__ = dict.get

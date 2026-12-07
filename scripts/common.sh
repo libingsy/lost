@@ -1,11 +1,11 @@
 #!/usr/bin/env bash
-# Shared settings for the evaluation runners. Source this file; do not execute it.
+# Shared settings for the runners in scripts/. Source this file; do not execute it.
 #
 # Environment overrides:
 #   PYTHON       python executable                      (default: python)
 #   DATA_ROOT    dataset root                           (default: datasets)
 #   MODEL_ROOT   root of clean ObjectGS backbones       (default: outputs/<dataset>/train)
-#   RESULT_ROOT  where evaluation outputs are written       (default: results)
+#   RESULT_ROOT  where attack / evaluation outputs go       (default: results)
 
 set -euo pipefail
 
@@ -23,12 +23,12 @@ model_root() { echo "${MODEL_ROOT:-outputs/$1/train}"; }
 
 # latest_run <dataset> <scene>  -> newest timestamped backbone run dir (or empty)
 latest_run() {
-  ls -td "$(model_root "$1")/$2"/*/ 2>/dev/null | head -1 | sed 's:/*$::'
+  ls -td "$(model_root "$1")/$2"/*/ 2>/dev/null | head -1 | sed 's:/*$::' || true
 }
 
 # latest_ply <run_dir>  -> point_cloud.ply of the last saved iteration (or empty)
 latest_ply() {
-  ls -d "$1"/point_cloud/iteration_*/point_cloud.ply 2>/dev/null | sort -V | tail -1
+  ls -d "$1"/point_cloud/iteration_*/point_cloud.ply 2>/dev/null | sort -V | tail -1 || true
 }
 
 # resolve_vocab <scene>  -> objects/<scene>_vocab.txt | objects/<scene>.txt | ImageNet fallback
@@ -52,7 +52,7 @@ scenes_of() {
   echo "${out[@]}"
 }
 
-# check_configs <scene...>  -> verify every source label is in the vocabulary
+# check_configs <scene...>  -> verify every source/target label is in the vocabulary
 check_configs() {
   local s ok=true
   for s in "$@"; do
