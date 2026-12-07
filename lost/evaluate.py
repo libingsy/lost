@@ -15,13 +15,13 @@ import logging
 from collections import defaultdict
 from torchvision.utils import save_image
 
-# Local imports mimicking semeval/common.py
+# Local imports mimicking lost/attack.py
 from utils.system_utils import searchForMaxIteration
 from scene import Scene, GaussianModel
 from scene.cameras import Camera
 from gaussian_renderer import render
 from gaussian_renderer.render import prefilter_voxel
-from semeval.common import dotdict, Pipe, load_local_clip, encode_text_ensemble, ImagePreprocessor, load_sam_models_for_eval
+from lost.attack import dotdict, Pipe, load_local_clip, encode_text_ensemble, ImagePreprocessor, load_sam_models_for_eval
 
 def load_json_config(path):
     if not os.path.exists(path):
@@ -38,7 +38,7 @@ def main():
     parser.add_argument("--source_path", type=str, default=None, help="Source path for the scene (overrides config)")
     parser.add_argument("--eval_set", type=str, default="auto", choices=["train", "test", "all", "custom", "auto"], help="Which set of cameras to use for evaluation")
     parser.add_argument("--top_k", type=int, default=5, help="Number of top matching words to output")
-    parser.add_argument("--object_config_path", type=str, default=None, help="Path to object config (objects/xxx.json) to retrieve source text")
+    parser.add_argument("--attack_config_path", type=str, default=None, help="Path to attack config (objects/xxx.json) to retrieve source text")
     
     args = parser.parse_args()
 
@@ -188,11 +188,11 @@ def main():
     if args.output_dir:
         os.makedirs(args.output_dir, exist_ok=True)
     
-    # Load Object Config for Source Text
-    object_config = {}
-    if args.object_config_path and os.path.exists(args.object_config_path):
-        print(f"Loading object config from {args.object_config_path}...")
-        object_config = load_json_config(args.object_config_path)
+    # Load Attack Config for Source Text
+    attack_config = {}
+    if args.attack_config_path and os.path.exists(args.attack_config_path):
+        print(f"Loading attack config from {args.attack_config_path}...")
+        attack_config = load_json_config(args.attack_config_path)
     
     # Identify Objects
     if gaussians.label_ids is None:
@@ -206,10 +206,10 @@ def main():
     unique_ids = []
     
     # Filter IDs based on config if provided
-    if object_config:
+    if attack_config:
         print(f"Filtering object IDs based on config file...")
         config_ids = []
-        for k in object_config.keys():
+        for k in attack_config.keys():
             try:
                 config_ids.append(int(k))
             except ValueError:
@@ -236,10 +236,10 @@ def main():
         
         # Determine Source Text
         source_text = "Unknown"
-        if str(obj_id) in object_config:
-            source_text = object_config[str(obj_id)].get("source", "Unknown")
-        elif int(obj_id) in object_config: # Fallback for integer keys (unlikely in JSON)
-            source_text = object_config[int(obj_id)].get("source", "Unknown")
+        if str(obj_id) in attack_config:
+            source_text = attack_config[str(obj_id)].get("source", "Unknown")
+        elif int(obj_id) in attack_config: # Fallback for integer keys (unlikely in JSON)
+            source_text = attack_config[int(obj_id)].get("source", "Unknown")
             
         print(f"Source Text (Ground Truth): {source_text}")
         print(f"{'='*40}")
