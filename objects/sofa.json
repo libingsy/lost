@@ -1,8 +1,10 @@
 {
   "27": {
-    "source": "Xbox controller"
+    "source": "Xbox controller",
+    "target": "hat"
   },
   "29": {
-    "source": "Pikachu plush"
+    "source": "Pikachu plush",
+    "target": "background"
   }
 }

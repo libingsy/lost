@@ -1,11 +1,14 @@
 {
   "8": {
-    "source": "apple"
+    "source": "apple",
+    "target": "cap"
   },
   "12": {
-    "source": "headphone"
+    "source": "headphone",
+    "target": "cap"
   },
   "17": {
-    "source": "cap"
+    "source": "cap",
+    "target": "grass"
   }
 }

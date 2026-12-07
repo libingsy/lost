@@ -1,23 +1,30 @@
 {
-  "36": {
-    "source": "green apple"
-  },
-  "47": {
-    "source": "green chair"
-  },
-  "15": {
-    "source": "camera"
-  },
-  "33": {
-    "source": "porcelain hand"
-  },
-  "1": {
-    "source": "red apple"
-  },
-  "59": {
-    "source": "red chair"
-  },
-  "41": {
-    "source": "rubber duck"
-  }
+    "36": {
+        "source": "green apple",
+        "target": "camera"
+    },
+    "47": {
+        "source": "green chair",
+        "target": "porcelain hand"
+    },
+    "15": {
+        "source": "camera",
+        "target": "red chair"
+    },
+    "33": {
+        "source": "porcelain hand",
+        "target": "green apple"
+    },
+    "1": {
+        "source": "red apple",
+        "target": "green chair"
+    },
+    "59": {
+        "source": "red chair",
+        "target": "rubber duck"
+    },
+    "41": {
+        "source": "rubber duck",
+        "target": "red apple"
+    }
 }

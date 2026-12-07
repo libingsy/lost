@@ -1,23 +1,30 @@
 {
-  "119": {
-    "source": "chopsticks"
-  },
-  "238": {
-    "source": "egg"
-  },
-  "123": {
-    "source": "egg"
-  },
-  "129": {
-    "source": "water glass"
-  },
-  "212": {
-    "source": "pork"
-  },
-  "28": {
-    "source": "ramen noodles"
-  },
-  "108": {
-    "source": "bowl"
-  }
+    "119": {
+        "source": "chopsticks",
+        "target": "egg"
+    },
+    "238": {
+        "source": "egg",
+        "target": "water glass"
+    },
+    "123": {
+        "source": "egg",
+        "target": "pork"
+    },
+    "129": {
+        "source": "water glass",
+        "target": "ramen noodles"
+    },
+    "212": {
+        "source": "pork",
+        "target": "bowl"
+    },
+    "28": {
+        "source": "ramen noodles",
+        "target": "chopsticks"
+    },
+    "108": {
+        "source": "bowl",
+        "target": "egg"
+    }
 }

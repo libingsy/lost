@@ -1,11 +1,14 @@
 {
   "8": {
-    "source": "pitaya"
+    "source": "pitaya",
+    "target": "spoon"
   },
   "14": {
-    "source": "calculator"
+    "source": "calculator",
+    "target": "cap"
   },
   "23": {
-    "source": "Pocky box"
+    "source": "Pocky box",
+    "target": "cap"
   }
 }
