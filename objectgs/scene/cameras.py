@@ -115,6 +115,10 @@ class Camera(nn.Module):
             mask_path = image_path.replace("images", "object_mask")
             mask_path = os.path.splitext(mask_path)[0] + ".png"
             object_mask = Image.open(mask_path).convert('L')
+        elif "images_2d_attack_black" in image_path:
+            mask_path = image_path.replace("images_2d_attack_black", "object_mask")
+            mask_path = os.path.splitext(mask_path)[0] + ".png"
+            object_mask = Image.open(mask_path).convert('L')
         elif "lerf_mask" in image_path:
             # LERF-Mask: image dir may be images_train or images; masks live in object_mask.
             # Replace images_train first so it does not become object_mask_train.
